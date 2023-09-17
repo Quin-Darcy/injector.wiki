@@ -1,5 +1,3 @@
-# DLL Injection
-
 This program uses a very classic technique of DLL injection. The structure of this technique is as follows:
 
 1. Allocate memory into the target process.
