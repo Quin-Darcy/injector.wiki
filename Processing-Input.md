@@ -32,4 +32,6 @@ struct Cli {
     log_path: Option<String>,
 }
 ```
-We specify details through the commands and doc comments. To actually validate the arguments, we provide an implementation for the `Cli` struct. [See lines 79-169](https://github.com/Quin-Darcy/injector/blob/6f72cbdd2271d153e953acae100aa88a5d2eba96/src/main.rs#L97-L169)
+We specify details through the commands and doc comments. To actually validate the arguments, we provide an implementation for the `Cli` struct. [See lines 79-169](https://github.com/Quin-Darcy/injector/blob/6f72cbdd2271d153e953acae100aa88a5d2eba96/src/main.rs#L97-L169).
+
+This is the initial stage of the input validation where we perform simple checks like whether or not the given file path exists, if the user has supplied the arguments required, etc. The second stage of input validation occurs within [main](https://github.com/Quin-Darcy/injector/wiki/main()) - see [this code snippet](https://github.com/Quin-Darcy/injector/blob/6f72cbdd2271d153e953acae100aa88a5d2eba96/src/main.rs#L821-L965). During this stage, we are checking for architecture compatibility between the provided DLL and the target process and if the target process is running.   
